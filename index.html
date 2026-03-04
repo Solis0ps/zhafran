@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zhafran Radya Bagaskara Marhali, Team Liquid CS 1.6</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tahoma&family=Verdana&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --bg: #0d1117;
+      --bg2: #111820;
+      --bg3: #161e28;
+      --blue: #4a90d9;
+      --blue2: #5b9bd5;
+      --blue-dim: rgba(74,144,217,0.15);
+      --blue-border: rgba(74,144,217,0.3);
+      --white: #e8f0f8;
+      --dim: #8a9bb0;
+      --dim2: #556070;
+      --border: #1e2a36;
+      --header-bg: #0a1220;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: Tahoma, Verdana, sans-serif;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    /* TOP HEADER BAR */
+    .top-bar {
+      background: linear-gradient(180deg, #1a2a3a 0%, #0a1220 100%);
+      border-bottom: 2px solid var(--blue);
+      padding: 0;
+    }
+
+    .top-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1rem;
+    }
+
+    .site-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo-tl {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      font-family: Tahoma, sans-serif;
+    }
+
+    .logo-sub {
+      font-size: 9px;
+      color: var(--dim);
+      letter-spacing: 0.05em;
+      line-height: 1.4;
+      border-left: 1px solid var(--border);
+      padding-left: 0.8rem;
+    }
+
+    .top-nav { display: none; }
+
+    .top-nav a {
+      padding: 0.4rem 1rem;
+      background: linear-gradient(180deg, #1e2e40 0%, #142030 100%);
+      border: 1px solid var(--border);
+      color: var(--dim);
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all 0.15s;
+    }
+    .top-nav a:hover, .top-nav a.active {
+      background: linear-gradient(180deg, var(--blue) 0%, #2a6aaa 100%);
+      color: var(--white);
+      border-color: var(--blue);
+    }
+
+    /* MAIN LAYOUT */
+    .wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 0;
+      min-height: calc(100vh - 120px);
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      padding: 0;
+    }
+
+    .sidebar-section {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-title {
+      background: linear-gradient(180deg, #1e2e40 0%, #142030 100%);
+      border-bottom: 1px solid var(--blue-border);
+      padding: 0.5rem 0.8rem;
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue2);
+    }
+
+    .sidebar-links { padding: 0.3rem 0; }
+    .sidebar-links a {
+      display: block;
+      padding: 0.4rem 1rem;
+      color: var(--dim);
+      text-decoration: none;
+      font-size: 11px;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      transition: all 0.15s;
+    }
+    .sidebar-links a:hover {
+      background: var(--blue-dim);
+      color: var(--blue2);
+      padding-left: 1.3rem;
+    }
+
+    /* PLAYER CARD IN SIDEBAR */
+    .player-card {
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .player-avatar {
+      width: 80px;
+      height: 80px;
+      border: 2px solid var(--blue);
+      margin: 0 auto 0.5rem;
+      background: var(--bg3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--blue2);
+    }
+
+    .player-nick {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+
+    .player-role {
+      font-size: 9px;
+      color: var(--blue2);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--blue-dim);
+      border: 1px solid var(--blue-border);
+      padding: 0.2rem 0.5rem;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .player-flag {
+      font-size: 9px;
+      color: var(--dim);
+    }
+
+    /* STATS BOX IN SIDEBAR */
+    .stat-box {
+      padding: 0.8rem;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 10px;
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-key { color: var(--dim); }
+    .stat-val { color: var(--blue2); font-weight: bold; }
+    .stat-val.good { color: #5dbb63; }
+    .stat-val.great { color: #f0c040; }
+
+    /* MAIN CONTENT */
+    .main {
+      background: var(--bg);
+      padding: 0;
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      background: linear-gradient(180deg, #1a2a3a 0%, #101820 100%);
+      border-bottom: 1px solid var(--blue-border);
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .section-header h2 {
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue2);
+    }
+
+    .section-header .sec-line {
+      flex: 1;
+      height: 1px;
+      background: var(--blue-border);
+    }
+
+    .section-content {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* PLAYER PROFILE HEADER */
+    .profile-header {
+      background: linear-gradient(135deg, #0d1825 0%, #111e2e 100%);
+      border: 1px solid var(--border);
+      padding: 1.2rem;
+      margin: 1rem;
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .profile-avatar-lg {
+      width: 100px;
+      height: 100px;
+      border: 2px solid var(--blue);
+      background: var(--bg3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--blue2);
+      flex-shrink: 0;
+    }
+
+    .profile-info { flex: 1; }
+
+    .profile-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+      line-height: 1.2;
+    }
+
+    .profile-realname {
+      font-size: 10px;
+      color: var(--dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+
+    .ptag {
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--blue-border);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue2);
+      background: var(--blue-dim);
+    }
+
+    .profile-desc {
+      font-size: 11px;
+      line-height: 1.7;
+      color: var(--dim);
+      margin-bottom: 0.8rem;
+    }
+    .profile-desc + .profile-desc { margin-top: 0.5rem; }
+
+    /* CONTENT SECTIONS */
+    .content-section {
+      margin: 0 1rem 1rem;
+      border: 1px solid var(--border);
+    }
+
+    .cs-header {
+      background: linear-gradient(180deg, #1a2a3a 0%, #101820 100%);
+      border-bottom: 1px solid var(--blue-border);
+      padding: 0.5rem 0.8rem;
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue2);
+    }
+
+    .cs-body { padding: 0.8rem; }
+
+    /* STATS GRID */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 0.7rem;
+      text-align: center;
+      transition: border-color 0.15s;
+    }
+    .stat-card:hover { border-color: var(--blue-border); }
+
+    .sc-val {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--blue2);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .sc-val.great { color: #f0c040; }
+    .sc-val.good { color: #5dbb63; }
+
+    .sc-label {
+      font-size: 9px;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* EXPERIENCE LIST */
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+    .exp-item {
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.15s;
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-item:hover { background: var(--blue-dim); }
+
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-title {
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--white);
+    }
+
+    .exp-date {
+      font-size: 9px;
+      color: var(--dim2);
+      white-space: nowrap;
+    }
+
+    .exp-org {
+      font-size: 10px;
+      color: var(--blue2);
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-desc {
+      font-size: 10px;
+      color: var(--dim);
+      line-height: 1.6;
+    }
+
+    /* COMPETITION ITEMS */
+    .comp-item {
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.15s;
+    }
+    .comp-item:last-child { border-bottom: none; }
+    .comp-item:hover { background: var(--blue-dim); }
+
+    .comp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.2rem;
+    }
+
+    .comp-name {
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--white);
+    }
+
+    .comp-award {
+      font-size: 9px;
+      padding: 0.15rem 0.5rem;
+      background: rgba(240,192,64,0.15);
+      border: 1px solid rgba(240,192,64,0.3);
+      color: #f0c040;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .comp-detail {
+      font-size: 10px;
+      color: var(--dim);
+      line-height: 1.6;
+    }
+
+    /* EDUCATION LIST */
+    .edu-list { display: flex; flex-direction: column; gap: 0; }
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .edu-item:last-child { border-bottom: none; }
+    .edu-item:hover { background: var(--blue-dim); }
+    .edu-school { font-size: 11px; color: var(--white); font-weight: bold; }
+    .edu-loc { font-size: 10px; color: var(--dim); margin-top: 0.1rem; }
+    .edu-level {
+      font-size: 9px;
+      color: var(--blue2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--blue-dim);
+      border: 1px solid var(--blue-border);
+      padding: 0.15rem 0.5rem;
+      white-space: nowrap;
+    }
+
+    /* FOOTER */
+    footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.8rem 1rem;
+      border-top: 2px solid var(--blue);
+      background: var(--header-bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ft-l { font-size: 9px; color: var(--dim2); }
+    .ft-r { font-size: 9px; color: var(--dim2); }
+
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="site-logo">
+        <div class="logo-tl">Team Liquid</div>
+      </div>
+      <nav class="top-nav">
+        <a href="#" class="active">HOME</a>
+        <a href="#profil">PROFIL</a>
+        <a href="#stats">STATS</a>
+        <a href="#pengalaman">PENGALAMAN</a>
+        <a href="#kompetisi">KOMPETISI</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MAIN WRAPPER -->
+  <div class="wrapper">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <div class="player-card">
+        <div class="player-avatar" style="overflow:hidden;padding:0;"><img src="https://image2url.com/r2/default/images/1772603718759-cd2259cf-0c82-4fdc-bc66-9db461b88baa.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top;" alt="SolisOrtus"/></div>
+        <div class="player-nick">SolisOrtus</div>
+        <div class="player-role">In-Game Leader</div>
+        <div class="player-flag">🇮🇩 Indonesia</div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Quick Stats</div>
+        <div class="stat-box">
+          <div class="stat-row">
+            <span class="stat-key">K/D Ratio</span>
+            <span class="stat-val great">1.74</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">HS Rate</span>
+            <span class="stat-val good">48%</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">Win Rate</span>
+            <span class="stat-val good">63%</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">Avg. Rating</span>
+            <span class="stat-val great">1.21</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">Role</span>
+            <span class="stat-val">IGL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Navigation</div>
+        <div class="sidebar-links">
+          <a href="#profil">Player Profile</a>
+          <a href="#stats">Career Stats</a>
+          <a href="#organisasi">Organization</a>
+          <a href="#klub">Club Experience</a>
+          <a href="#kompetisi">Competitions</a>
+          <a href="#pendidikan">Education</a>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Server Status</div>
+        <div class="stat-box">
+          <div class="stat-row">
+            <span class="stat-key" style="color:#4a90d9">CS 1.6 Public</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">Players:</span>
+            <span class="stat-val">24/32</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key" style="color:#4a90d9">TF2 Payload</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">Players:</span>
+            <span class="stat-val">18/24</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+      <!-- PROFILE HEADER -->
+      <div id="profil" class="profile-header reveal">
+        <img src="https://image2url.com/r2/default/images/1772603718759-cd2259cf-0c82-4fdc-bc66-9db461b88baa.jpg" alt="SolisOrtus" style="width:100px;height:100px;object-fit:cover;object-position:top;border:2px solid var(--blue);flex-shrink:0;"/>
+        <div class="profile-info">
+          <div class="profile-name">Zhafran Radya Bagaskara Marhali</div>
+          <div class="profile-realname">Nickname: SolisOrtus &nbsp;|&nbsp; Role: In-Game Leader &nbsp;|&nbsp; Team Liquid CS 1.6 Division</div>
+          <div class="profile-tags">
+            <span class="ptag">In-Game Leader</span>
+            <span class="ptag">Indonesia</span>
+            <span class="ptag">Active</span>
+            <span class="ptag">IELTS 7.5</span>
+          </div>
+          <p class="profile-desc">
+            SolisOrtus is the tactical backbone of Team Liquid's CS 1.6 roster. As the In-Game Leader, he operates with a level of strategic precision that few players at his level can match, reading rotations before they happen, calling executes under pressure, and adapting mid-round when the play falls apart. His decision-making is calm, calculated, and consistently puts his team in winning positions. SolisOrtus doesn't pad his fragging stats, but his impact on the scoreboard is felt in every round his team closes out.
+          </p>
+          <p class="profile-desc">
+            Outside of Counter-Strike, SolisOrtus is a high school senior at SMAIT As-Syifa Boarding School in Subang, Indonesia, with a strong academic record and an IELTS score of 7.5. He has represented various countries across four international Model United Nations conferences, earning a High Commendation award for his diplomatic performance. He is also an active organizational leader, serving as a secretary in two NGOs and previously as Language Department Staff in his school's student council.
+          </p>
+        </div>
+      </div>
+
+      <!-- CAREER STATS -->
+      <div id="stats" class="content-section reveal">
+        <div class="cs-header">Career Statistics, CS 1.6</div>
+        <div class="cs-body">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="sc-val great">1.74</div>
+              <div class="sc-label">K/D Ratio</div>
+            </div>
+            <div class="stat-card">
+              <div class="sc-val good">48%</div>
+              <div class="sc-label">Headshot Rate</div>
+            </div>
+            <div class="stat-card">
+              <div class="sc-val good">63%</div>
+              <div class="sc-label">Win Rate</div>
+            </div>
+            <div class="stat-card">
+              <div class="sc-val great">1.21</div>
+              <div class="sc-label">Avg. Rating</div>
+            </div>
+            <div class="stat-card">
+              <div class="sc-val">82.4</div>
+              <div class="sc-label">Avg. ADR</div>
+            </div>
+            <div class="stat-card">
+              <div class="sc-val good">71%</div>
+              <div class="sc-label">Clutch Rate</div>
+            </div>
+            <div class="stat-card">
+              <div class="sc-val">2.3</div>
+              <div class="sc-label">Avg. Assists</div>
+            </div>
+            <div class="stat-card">
+              <div class="sc-val great">94%</div>
+              <div class="sc-label">Flash Accuracy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORGANIZATION EXPERIENCE -->
+      <div id="organisasi" class="content-section reveal">
+        <div class="cs-header">Organization Experience</div>
+        <div class="cs-body" style="padding:0">
+          <div class="exp-list">
+            <div class="exp-item">
+              <div class="exp-top">
+                <div class="exp-title">Co-Secretary</div>
+                <div class="exp-date">Nov 2025 — Present</div>
+              </div>
+              <div class="exp-org">Lumina Aceh Linguists Executive Team</div>
+              <div class="exp-desc">Established organizational systems within two months: shared drive folder system, meeting documentation, and teacher progress tracking across 22 members. Advised leadership on workflow management, member engagement, and access controls. Documented biweekly meetings through detailed minutes and data spreadsheets.</div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-top">
+                <div class="exp-title">Secretary</div>
+                <div class="exp-date">Dec 2025 — Present</div>
+              </div>
+              <div class="exp-org">Partai Remaja Executive Board</div>
+              <div class="exp-desc">Diagnosed misalignment between vision and mission, leading to organizational restructuring. Advised chairman on member retention and recruitment strategies, contributing to open recruitment that attracted 21 applicants. Created member database and documented organizational decisions. Recommended removal of two inactive executive members.</div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-top">
+                <div class="exp-title">Language Department Staff (Language Ambassador)</div>
+                <div class="exp-date">2023 — 2024</div>
+              </div>
+              <div class="exp-org">Student Council, SMAIT As-Syifa Boarding School</div>
+              <div class="exp-desc">Supported English language programs for ~200 students through translation assistance and vocabulary guidance. Selected for the Literacy and Language Festival Committee, assisting ~20 participants. Participated in weekly meetings and advised on department work programs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLUB EXPERIENCE -->
+      <div id="klub" class="content-section reveal">
+        <div class="cs-header">Club Experience</div>
+        <div class="cs-body" style="padding:0">
+          <div class="exp-list">
+            <div class="exp-item">
+              <div class="exp-top">
+                <div class="exp-title">Kickboxing</div>
+                <div class="exp-date">2024 — 2025</div>
+              </div>
+              <div class="exp-org">SMAIT As-Syifa Boarding School</div>
+              <div class="exp-desc">Trained in striking techniques, sparring, and physical conditioning through weekly practice sessions.</div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-top">
+                <div class="exp-title">Swimming</div>
+                <div class="exp-date">2023 — 2024</div>
+              </div>
+              <div class="exp-org">SMAIT As-Syifa Boarding School</div>
+              <div class="exp-desc">Selected for the school swimming team and competed in a local swimming competition.</div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-top">
+                <div class="exp-title">Rover Scouts (Pramuka)</div>
+                <div class="exp-date">2023</div>
+              </div>
+              <div class="exp-org">SMAIT As-Syifa Boarding School</div>
+              <div class="exp-desc">Participated in weekly sessions learning morse code, flag semaphore, and rope knotting. Took part in team-based activities including building makeshift stretchers.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPETITION EXPERIENCE -->
+      <div id="kompetisi" class="content-section reveal">
+        <div class="cs-header">Competition Experience</div>
+        <div class="cs-body" style="padding:0">
+          <div class="comp-item">
+            <div class="comp-top">
+              <div class="comp-name">Aureus MUN, Online International</div>
+              <div class="comp-award">High Commendation</div>
+            </div>
+            <div class="comp-detail">Represented Zimbabwe in the UNICEF Council. Awarded High Commendation for exceptional leadership, teamwork, and public speaking. Delivered articulate diplomatic negotiation acknowledged by the international jury panel.</div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-top">
+              <div class="comp-name">Asia Youth International MUN 16, Kuala Lumpur, Malaysia</div>
+            </div>
+            <div class="comp-detail">Represented Sri Lanka in the UNICEF Council (80 delegates). Contributed to draft solutions on preventing child soldier recruitment. Persuaded 3 delegates to join a collaborative group through speeches and negotiation.</div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-top">
+              <div class="comp-name">Asia Youth International MUN VC 25, Online International</div>
+            </div>
+            <div class="comp-detail">Represented Portugal in the ECOSOC Council (27 delegates). Led a group of delegates to develop solutions on creating sustainable and inclusive cities.</div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-top">
+              <div class="comp-name">High School MUN, Universitas Indonesia</div>
+            </div>
+            <div class="comp-detail">Represented Australia in SOCHUM (38 delegates). Delivered speeches that drew interest from other delegates and contributed to draft resolutions on Indigenous rights violations in large-scale infrastructure projects.</div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-top">
+              <div class="comp-name">Literacy and Language Festival Typing Race 2025</div>
+              <div class="comp-award">1st Place</div>
+            </div>
+            <div class="comp-detail">Won first place achieving 120 WPM.</div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-top">
+              <div class="comp-name">Literacy and Language Festival Typing Race 2024</div>
+              <div class="comp-award">1st Place</div>
+            </div>
+            <div class="comp-detail">Won first place achieving 102 WPM.</div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-top">
+              <div class="comp-name">ICAS 2025 English Assessment — Online International</div>
+            </div>
+            <div class="comp-detail">Joined an international English competition representing SMAIT As-Syifa Boarding School Jalancagak alongside 5 other students.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div id="pendidikan" class="content-section reveal">
+        <div class="cs-header">Education</div>
+        <div class="cs-body" style="padding:0">
+          <div class="edu-list">
+            <div class="edu-item">
+              <div>
+                <div class="edu-school">SMAIT As-Syifa Boarding School Jalancagak</div>
+                <div class="edu-loc">Subang, Indonesia</div>
+              </div>
+              <div class="edu-level">High School</div>
+            </div>
+            <div class="edu-item">
+              <div>
+                <div class="edu-school">SMPIT Salman Alfarisi Cibinong</div>
+                <div class="edu-loc">Bogor, Indonesia</div>
+              </div>
+              <div class="edu-level">Middle School</div>
+            </div>
+            <div class="edu-item">
+              <div>
+                <div class="edu-school">Bright Future International School</div>
+                <div class="edu-loc">Doha, Qatar</div>
+              </div>
+              <div class="edu-level">Elementary</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-l">© 2008 Team Liquid CS 1.6 Division. All rights reserved. Powered by vBulletin.</div>
+    <div class="ft-r">SolisOrtus, In-Game Leader, teamliquid.net</div>
+  </footer>
+
+  <script>
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>
